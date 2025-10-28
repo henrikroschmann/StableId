@@ -29,7 +29,9 @@ public static class DeterministicGuidGenerator
         ArgumentNullException.ThrowIfNull(values);
 
         if (values.Length == 0)
+        {
             throw new ArgumentException("Values cannot be empty", nameof(values));
+        }
 
         if (values.Length > MaxParameterCount)
         {
@@ -42,7 +44,9 @@ public static class DeterministicGuidGenerator
         for (int i = 0; i < values.Length; i++)
         {
             if (values[i] == null)
+            {
                 throw new ArgumentException($"Value at index {i} cannot be null", nameof(values));
+            }
         }
 
         var estimatedSize = CalculateBufferSize(values);
@@ -77,7 +81,9 @@ public static class DeterministicGuidGenerator
         finally
         {
             if (rentedBuffer != null)
+            {
                 ArrayPool<byte>.Shared.Return(rentedBuffer, clearArray: false);
+            }
         }
     }
 
@@ -165,7 +171,9 @@ public static class DeterministicGuidGenerator
     {
         // Handle common cases first for performance
         if (value is string str)
+        {
             return str.AsSpan();
+        }
 
         // For other types, we need to create a string representation
         // This is the only unavoidable allocation for complex types
@@ -179,7 +187,9 @@ public static class DeterministicGuidGenerator
     {
         // Prevent infinite recursion
         if (depth > MaxRecursionDepth)
+        {
             return $"MaxDepth:{value.GetType().Name}";
+        }
 
         switch (value)
         {
@@ -237,7 +247,9 @@ public static class DeterministicGuidGenerator
     {
         // Get from cache or compute with bounded cache size
         if (s_idPropertyCache.TryGetValue(type, out var cached))
+        {
             return cached;
+        }
 
         // Check cache size limit before adding
         if (s_cacheSize >= MaxPropertyCacheSize)
@@ -274,7 +286,9 @@ public static class DeterministicGuidGenerator
                 BindingFlags.Public | BindingFlags.Instance
             );
             if (property?.CanRead == true)
+            {
                 return property;
+            }
         }
         return null;
     }
