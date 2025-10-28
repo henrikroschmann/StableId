@@ -4,6 +4,13 @@
 
 StableId is a **Zero-Allocation, High-Performance Deterministic GUID Generator for .NET**. This library is designed to generate stable, deterministic GUIDs with exceptional performance characteristics and no heap allocations.
 
+### Use Cases
+- Generating consistent GUIDs for the same input across different systems
+- High-throughput scenarios requiring millions of GUID generations per second
+- Memory-constrained environments where allocation overhead must be minimized
+- Testing scenarios requiring reproducible GUID values
+- Distributed systems requiring deterministic ID generation
+
 ## Key Principles
 
 ### Performance First
@@ -21,8 +28,8 @@ StableId is a **Zero-Allocation, High-Performance Deterministic GUID Generator f
 ## Coding Standards
 
 ### .NET Best Practices
-- Target modern .NET versions (prefer latest LTS)
-- Use C# language features appropriately (pattern matching, records, etc.)
+- Target .NET 6.0 or later (current: check project files for specific version)
+- Use latest C# language features appropriately (pattern matching, records, etc.)
 - Follow Microsoft's .NET coding conventions
 - Implement proper XML documentation for public APIs
 - Use nullable reference types to prevent null reference exceptions
@@ -48,7 +55,7 @@ StableId is a **Zero-Allocation, High-Performance Deterministic GUID Generator f
 - All public APIs must have comprehensive unit tests
 - Test edge cases and boundary conditions
 - Verify deterministic behavior with reproducible test cases
-- Use xUnit, NUnit, or MSTest (follow existing patterns)
+- Follow existing test framework patterns in the project (check test project dependencies)
 
 ### Performance Tests
 - Include benchmark tests for critical operations
@@ -119,8 +126,9 @@ StableId is a **Zero-Allocation, High-Performance Deterministic GUID Generator f
 
 ## Additional Guidelines
 
-- When in doubt, prioritize correctness over performance
-- Measure before optimizing
+- Write correct code first, then optimize for performance with measurements
+- Always measure before and after optimizing to verify improvements
+- Maintain code clarity even in performance-critical sections (use comments when needed)
 - Write code that is easy to debug and maintain
 - Consider backward compatibility for public APIs
 - Follow semantic versioning principles
