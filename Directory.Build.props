@@ -1,0 +1,56 @@
+<Project>
+  <PropertyGroup>
+    <!-- Package Metadata -->
+    <PackageId>StableId</PackageId>
+    <Title>StableId - High-Performance Deterministic GUID Generator</Title>
+    <Description>High-performance, zero-allocation deterministic GUID generator for .NET. Generate consistent, reproducible GUIDs from any input with exceptional performance characteristics. Perfect for distributed systems, caching, and entity matching.</Description>
+    <Authors>Henri Roschmann</Authors>
+    <Company>Henri Roschmann</Company>
+    <Product>StableId</Product>
+    <Copyright>Copyright © $([System.DateTime]::Now.Year)</Copyright>
+    
+    <!-- Package Details -->
+    <PackageTags>guid;deterministic;zero-allocation;high-performance;stable-id;distributed-systems;caching;entity-matching;uuid-v5;sha256;rfc4122</PackageTags>
+    <PackageProjectUrl>https://github.com/henrikroschmann/StableId</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/henrikroschmann/StableId</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>See https://github.com/henrikroschmann/StableId/releases</PackageReleaseNotes>
+    
+    <!-- Build Configuration -->
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591</NoWarn> <!-- Missing XML comment warnings -->
+    
+    <!-- NuGet Package Options -->
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    
+    <!-- Deterministic Build -->
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <!-- Include README in package -->
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
+    
+    <!-- SourceLink for debugging -->
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="8.0.0" PrivateAssets="All" Condition="'$(GITHUB_ACTIONS)' == 'true'" />
+  </ItemGroup>
+  
+  <!-- Code Analysis -->
+  <PropertyGroup>
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+</Project>
